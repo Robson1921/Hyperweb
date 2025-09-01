@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyperweb - Criação de Sites</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" type="image/png">
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain; /* previne a borda branca no mobile */
+    }
+
+    header {
+      background: rgba(0,0,0,0.4);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #00ff90;
+      cursor: default;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #d0f0c0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00ff90;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Apresentação rápida */
+    .intro {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #00ff90;
+    }
+
+    .intro p {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: #c8f7d5;
+    }
+
+    /* Serviços */
+    .services {
+      margin-bottom: 50px;
+    }
+
+    .services h3 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      text-align: center;
+      color: #00ff90;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+    }
+
+    .service-item {
+      background: rgba(0,0,0,0.25);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,255,144,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .service-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,255,144,0.6);
+    }
+
+    .service-item h4 {
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+      color: #b6ffce;
+    }
+
+    .service-item p {
+      color: #d0f0c0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    /* Contato */
+    .contact {
+      background: rgba(0,0,0,0.3);
+      padding: 30px 25px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 450px;
+      margin: 0 auto 50px auto;
+      box-shadow: 0 4px 20px rgba(0,255,144,0.4);
+    }
+
+    .contact h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #00ff90;
+    }
+
+    .contact p {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #d0f0c0;
+    }
+
+    /* Botão WhatsApp fixo */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      box-shadow: 0 8px 15px rgba(37, 211, 102, 0.6);
+      border: 3px solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.9);
+    }
+
+    .whatsapp-btn img {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+    }
+
+    /* Rodapé minimalista */
+    footer {
+      background: rgba(0,0,0,0.4);
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+      color: #a0d6a0;
+      user-select: none;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 480px) {
+      nav ul {
+        gap: 15px;
+      }
+
+      .service-list {
+        grid-template-columns: 1fr;
+      }
+
+      .intro h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hyperweb</h1>
+    <nav>
+      <ul>
+        <li><a href="#intro">Quem sou</a></li>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro" class="intro">
+      <h2>Olá! Eu sou Robson</h2>
+      <p>Crio sites personalizados, com design minimalista, responsivo para todas as telas e manutenção dedicada para o seu negócio crescer online.</p>
+    </section>
+
+    <section id="services" class="services">
+      <h3>Meus Serviços</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <h4>Criação de Sites Personalizados</h4>
+          <p>Desenvolvo sites sob medida que refletem sua marca e atingem seus objetivos.</p>
+        </div>
+        <div class="service-item">
+          <h4>Desenvolvimento Responsivo</h4>
+          <p>Sites que funcionam perfeitamente em smartphones, tablets e desktops.</p>
+        </div>
+        <div class="service-item">
+          <h4>Manutenção e Suporte</h4>
+          <p>Assistência contínua para manter seu site sempre atualizado e seguro.</p>
+        </div>
+        <div class="service-item">
+          <h4>Design Gráfico Minimalista</h4>
+          <p>Criação visual limpa e elegante que valoriza seu conteúdo e marca.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h3>Contato</h3>
+      <p>Entre em contato comigo pelo email:</p>
+      <p><a href="mailto:robsonsouzaa.dev@gmail.com" style="color:#00ff90; text-decoration:none;">robsonsouzaa.dev@gmail.com</a></p>
+      <p>Ou pelo WhatsApp clicando no botão verde no canto inferior direito.</p>
+    </section>
+  </main>
+
+  <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </a>
+
+  <footer>
+    &copy; 2025 Hyperweb - Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
